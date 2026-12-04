@@ -3,7 +3,7 @@ model:
     n_components: 12
 train_test_split:
     name: 'MATRCLOTestTrainTestSplitter'
-    cell_data_path: 'data/processed/MATR'
+    cell_data_path: 'datasets/MATR/processed/data'
 feature:
     name: 'VoltageCapacityMatrixFeatureExtractor'
     diff_base: 8
