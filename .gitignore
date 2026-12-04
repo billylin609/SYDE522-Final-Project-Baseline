@@ -1,11 +1,28 @@
-data
-**/__pycache__/
-.vscode/
-!src/data/
-workspaces/
-experiments/
-**/cache/
+# ---------------------------------------------------------------
+# Datasets (raw + processed) -- large, download/preprocess locally
+# ---------------------------------------------------------------
+/data/
+/datasets/
 
+# ---------------------------------------------------------------
+# Experiment results, checkpoints and caches
+# ---------------------------------------------------------------
+/workspace/
+/workspaces/
+/workspaces_*/
+/experiments/
+**/cache/
+*.ckpt
+*.pkl
+*.pt
+*.pth
+
+# ---------------------------------------------------------------
+# Python environment
+# ---------------------------------------------------------------
+.venv/
+venv/
+.env
 
 # Byte-compiled / optimized / DLL files
 __pycache__/
@@ -31,3 +48,12 @@ share/python-wheels/
 .installed.cfg
 *.egg
 MANIFEST
+
+# ---------------------------------------------------------------
+# Editor / OS / notebook
+# ---------------------------------------------------------------
+.vscode/
+.idea/
+.ipynb_checkpoints/
+.DS_Store
+*:Zone.Identifier
