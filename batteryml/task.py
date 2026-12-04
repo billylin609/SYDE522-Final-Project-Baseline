@@ -66,13 +66,20 @@ class Task:
     def _extract(self, paths, desc):
         # Stream cells one at a time: a fully loaded cell can take ~1 GB of
         # RAM, so holding every cell in memory at once causes OOM.
-        features, labels = [], []
+        # Cells without a valid label are skipped before feature extraction:
+        # they would be dropped anyway, and very short cells (e.g. some NASA
+        # cells) do not have the cycles the feature extractor needs.
+        features, labels, kept = [], [], []
         for path in tqdm(paths, desc=desc):
             cell = BatteryData.load(path)
-            features.append(self.feature_extractor([cell]))
-            labels.append(self.label_annotator([cell]))
+            label = self.label_annotator([cell])
+            if not torch.isnan(label).all():
+                features.append(self.feature_extractor([cell]))
+                labels.append(label)
+                kept.append(cell.cell_id)
             del cell
-        return torch.cat(features), torch.cat(labels)
+        assert len(kept) > 0, f'{desc}: no cell has a valid label'
+        return torch.cat(features), torch.cat(labels), kept
 
     def build(self) -> DataBundle:
         train_list, test_list = self.train_test_splitter.split()
@@ -82,9 +89,9 @@ class Task:
         self.test_cells = LazyCellList(test_list)
 
         # Extracting features and labels
-        train_features, train_labels = self._extract(
+        train_features, train_labels, self.train_cell_ids = self._extract(
             train_list, 'Processing train data')
-        test_features, test_labels = self._extract(
+        test_features, test_labels, self.test_cell_ids = self._extract(
             test_list, 'Processing test data')
 
         # Omit NaN label cells
