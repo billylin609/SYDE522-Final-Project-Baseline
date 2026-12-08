@@ -15,3 +15,4 @@ from .ridge import RidgeRULPredictor
 from .gaussian_process import GaussianProcessRULPredictor
 from .transformer import TransformerRULPredictor
 from .xgb import XGBoostRULPredictor
+from .decision_tree import DecisionTreeRULPredictor
