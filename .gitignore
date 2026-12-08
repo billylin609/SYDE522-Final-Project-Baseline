@@ -57,3 +57,11 @@ MANIFEST
 .ipynb_checkpoints/
 .DS_Store
 *:Zone.Identifier
+
+# ---------------------------------------------------------------
+# reports / Paper
+# ---------------------------------------------------------------
+reports/
+2101.01885v2.pdf
+battery_ml.pdf
+s41560-019-0356-8.pdf

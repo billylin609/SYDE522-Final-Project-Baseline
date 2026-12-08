@@ -8,6 +8,7 @@ from .svm import SVMRULPredictor
 from .lstm import LSTMRULPredictor
 from .plsr import PLSRRULPredictor
 from .elastic_net import ElasticNetRULPredictor
+from .lasso import LassoRULPredictor
 from .random_forest import RandomForestRULPredictor
 from .linear_regression import LinearRegressionRULPredictor
 from .dummy import DummyRULPredictor

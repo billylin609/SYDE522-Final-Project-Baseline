@@ -1,0 +1,23 @@
+model:
+    name: 'ElasticNetRULPredictor'
+    l1_ratio: [0.1, 0.5, 0.7, 0.9, 0.95, 0.99]
+    cv: 4
+    max_iter: 10000
+train_test_split:
+    name: 'MATRSecondaryTestTrainTestSplitter'
+    cell_data_path: 'datasets/MATR/processed/data'
+feature:
+    name: 'VoltageCapacityMatrixFeatureExtractor'
+    diff_base: 8
+    max_cycle_index: 98
+    cycles_to_keep: 98
+    use_precalculated_qdlin: True
+label:
+    name: 'RULLabelAnnotator'
+feature_transformation:
+    name: 'ZScoreDataTransformation'
+label_transformation:
+    name: 'SequentialDataTransformation'
+    transformations:
+        - name: 'LogScaleDataTransformation'
+        - name: 'ZScoreDataTransformation'
