@@ -1,0 +1,25 @@
+model:
+    name: 'RidgeCVRULPredictor'
+    log_alpha_min: -3
+    log_alpha_max: 5
+    n_alphas: 50
+    cv: 4
+    scoring: 'neg_mean_squared_error'
+train_test_split:
+    name: 'MATRSecondaryTestTrainTestSplitter'
+    cell_data_path: 'datasets/MATR/processed/data'
+feature:
+    name: 'VoltageCapacityMatrixFeatureExtractor'
+    diff_base: 8
+    max_cycle_index: 98
+    cycles_to_keep: 98
+    use_precalculated_qdlin: True
+label:
+    name: 'RULLabelAnnotator'
+feature_transformation:
+    name: 'ZScoreDataTransformation'
+label_transformation:
+    name: 'SequentialDataTransformation'
+    transformations:
+        - name: 'LogScaleDataTransformation'
+        - name: 'ZScoreDataTransformation'
